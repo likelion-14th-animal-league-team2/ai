@@ -46,24 +46,27 @@ AI_PROVIDER=mock
 ```json
 {
   "resume": {
-    "text": "resume text",
+    "text": "Resume text",
     "imageText": "OCR text from resume image"
   },
-  "currentCountry": "대한민국",
-  "targetCompany": "주식회사 SDP",
+  "currentCountry": "Korea",
+  "targetCompany": "SDP Inc.",
   "jobPosting": {
-    "text": "job posting text",
+    "text": "Job posting text",
     "imageText": "OCR text from job posting image",
-    "targetCountry": "일본"
+    "targetCountry": "Japan"
   }
 }
 ```
+
+The API also accepts Korean country names such as `대한민국`, `일본`, `미국`,
+and `독일`.
 
 ## Response
 
 ```json
 {
-  "targetCompany": "주식회사 SDP",
+  "targetCompany": "SDP Inc.",
   "strengthAnalysis": "...",
   "improvementAreas": "...",
   "personalizedCoachingInsight": "...",
@@ -73,26 +76,9 @@ AI_PROVIDER=mock
 
 ## Deploy
 
-Files to deploy:
+See `DEPLOYMENT.md`.
 
-```text
-main.py
-resume_localizer.py
-requirements.txt
-.env.example
-README.md
-.gitignore
-```
-
-Do not deploy or commit:
-
-```text
-.env
-.venv/
-__pycache__/
-```
-
-Start command example:
+Common start command:
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port $PORT
