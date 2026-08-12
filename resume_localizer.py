@@ -20,7 +20,7 @@ REQUIRED_OUTPUT_KEYS = (
     "aiRecommendedResumeContent",
 )
 
-GEMINI_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+GEMINI_GENERATE_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 DEFAULT_GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
 
 COUNTRY_GUIDANCE: Dict[str, str] = {
@@ -62,10 +62,10 @@ DEFAULT_COUNTRY_GUIDANCE = (
 )
 
 RESPONSE_SCHEMA: Dict[str, Any] = {
-    "type": "object",
-    "additionalProperties": False,
+    "type": "OBJECT",
     "required": list(REQUIRED_OUTPUT_KEYS),
-    "properties": {key: {"type": "string"} for key in REQUIRED_OUTPUT_KEYS},
+    "properties": {key: {"type": "STRING"} for key in REQUIRED_OUTPUT_KEYS},
+    "propertyOrdering": list(REQUIRED_OUTPUT_KEYS),
 }
 
 
@@ -176,17 +176,21 @@ def build_prompt(request_data: ResumeLocalizationRequest) -> str:
 
 
 def _call_gemini(request_data: ResumeLocalizationRequest) -> OutputPayload:
+    model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
     body = {
-        "model": os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
-        "input": build_prompt(request_data),
-        "response_format": {
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": RESPONSE_SCHEMA,
+        "contents": [
+            {
+                "role": "user",
+                "parts": [{"text": build_prompt(request_data)}],
+            }
+        ],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": RESPONSE_SCHEMA,
         },
     }
     http_request = urllib.request.Request(
-        GEMINI_INTERACTIONS_URL,
+        GEMINI_GENERATE_URL.format(model=model),
         data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
         headers={"x-goog-api-key": _gemini_api_key(), "Content-Type": "application/json"},
         method="POST",
