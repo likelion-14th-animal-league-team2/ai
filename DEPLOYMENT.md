@@ -1,9 +1,9 @@
 # Deployment Guide
 
-This project is a FastAPI service. Deploy the `feature/ai-deploy-server` branch
-or merge it into `develop` first, depending on the team workflow.
+This project is a FastAPI service. The current deployment branch is
+`feature/ai-deploy-server`.
 
-## Required Settings
+## Render Settings
 
 Build command:
 
@@ -25,12 +25,13 @@ Health check path:
 
 ## Environment Variables
 
-Set these in the hosting platform's secret/environment settings:
+Set these in Render's environment variable settings:
 
 ```env
-GEMINI_API_KEY=your-real-gemini-api-key
-GEMINI_MODEL=gemini-3.6-flash
-AI_PROVIDER=gemini
+OPENAI_API_KEY=your-real-openai-api-key
+OPENAI_MODEL=gpt-5.6-luna
+OPENAI_VERBOSITY=medium
+AI_PROVIDER=openai
 AI_TIMEOUT_SECONDS=60
 ```
 
@@ -59,5 +60,3 @@ Expected response:
 ```json
 {"status":"ok"}
 ```
-
-Then test `POST /ai/resume-localize` from `/docs`.

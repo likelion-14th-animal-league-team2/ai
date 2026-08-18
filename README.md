@@ -2,9 +2,9 @@
 
 FastAPI server for the overseas resume localizer AI.
 
-It receives resume text/OCR text, job posting text/OCR text, current country,
-target company, and target country. It returns the fixed JSON response expected
-by the backend.
+The server receives resume text/OCR text, job posting text/OCR text, current
+country, target company, and target country. It returns the fixed JSON response
+expected by the backend.
 
 ## Run Locally
 
@@ -27,16 +27,25 @@ Do not commit `.env`. For deployment, set these values in the hosting
 platform's environment variable or secret settings.
 
 ```env
-GEMINI_API_KEY=your-gemini-api-key-here
-GEMINI_MODEL=gemini-3.6-flash
-AI_PROVIDER=gemini
+OPENAI_API_KEY=your-openai-api-key-here
+OPENAI_MODEL=gpt-5.6-luna
+OPENAI_VERBOSITY=medium
+AI_PROVIDER=openai
 AI_TIMEOUT_SECONDS=60
 ```
 
-For local contract testing without calling Gemini:
+For local contract testing without calling OpenAI:
 
 ```env
 AI_PROVIDER=mock
+```
+
+Gemini is still supported as a fallback if needed:
+
+```env
+GEMINI_API_KEY=your-gemini-api-key-here
+GEMINI_MODEL=gemini-3.6-flash
+AI_PROVIDER=gemini
 ```
 
 ## Request
@@ -59,8 +68,8 @@ AI_PROVIDER=mock
 }
 ```
 
-The API also accepts Korean country names such as `대한민국`, `일본`, `미국`,
-and `독일`.
+Korean country names such as South Korea, Japan, the United States, and Germany
+are also accepted.
 
 ## Response
 
